@@ -1,0 +1,19 @@
+.board {
+  margin-top: 2em;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* .games-wrapper {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-gap: 1em;
+} */
+
+
+@media (max-width: 768px) {
+  .mat-card:not([class*=mat-elevation-z]) {
+    box-shadow: none;
+    background: none;
+  }
+}

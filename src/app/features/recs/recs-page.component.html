@@ -1,0 +1,58 @@
+<div class="header">
+  <h2 class="rec-btn">Recommendations</h2>
+  <button class="btn" (click)="retrain()" [disabled]="loading">Retrain the model</button>
+</div>
+
+<!--  -->
+<div *ngIf="loading">Loading recommendations…</div>
+
+<!--  -->
+<div *ngIf="!loading && error" class="err">{{ error }}</div>
+
+<!--  -->
+<div *ngIf="!loading && !error && items.length === 0" class="empty">
+  No recommendations yet
+</div>
+
+<!--  -->
+<div class="grid" *ngIf="!loading && !error && items.length">
+  <div class="card" *ngFor="let g of items" (click)="selectGame(g.gameId)">
+    <ng-container *ngIf="g.coverUrl; else noimg">
+      <img [src]="g.coverUrl" [alt]="g.title || 'Game'" />
+    </ng-container>
+    <ng-template #noimg><div class="ph" aria-label="No cover"></div></ng-template>
+
+    <div class="title">{{ g.title }}</div>
+    <div class="score">score: {{ g.score | number:'1.2-2' }}</div>
+    <small *ngIf="g.rationale">{{ g.rationale }}</small>
+  </div>
+</div>
+
+<!--  -->
+<section *ngIf="similarLoading || similarError || similar.length">
+  <div class="section-title">Similar games</div>
+
+  <!--  -->
+  <div *ngIf="similarLoading">Loading similar…</div>
+
+  <!--  -->
+  <div *ngIf="!similarLoading && similarError" class="err">{{ similarError }}</div>
+
+  <!--  -->
+  <div *ngIf="!similarLoading && !similarError && !similar.length" class="empty">
+    No similar games yet — pick a game above.
+  </div>
+
+  <!--  -->
+  <div class="grid" *ngIf="!similarLoading && !similarError && similar.length">
+    <div class="card" *ngFor="let g of similar">
+      <ng-container *ngIf="g.coverUrl; else noimg2">
+        <img [src]="g.coverUrl" [alt]="g.title || 'Game'" />
+      </ng-container>
+      <ng-template #noimg2><div class="ph" aria-label="No cover"></div></ng-template>
+
+      <div class="title">{{ g.title }}</div>
+      <div class="score">similarity-based</div>
+    </div>
+  </div>
+</section>

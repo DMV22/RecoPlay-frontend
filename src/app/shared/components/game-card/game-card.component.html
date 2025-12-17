@@ -1,0 +1,69 @@
+<mat-card class="game-card" *ngIf="game">
+  
+<div class="game-image-wrapper">
+    <img 
+      class="game-image" 
+      [src]="game.coverUrl || game.img || 'assets/placeholder-cover.jpg'" 
+      [alt]="game.title || 'Game preview'"
+      loading="lazy"
+    />
+    
+    <div class="price-badge" *ngIf="game.price">
+      <span class="price-value">{{ game.price }}$</span>
+    </div>
+
+    <div class="genre-badge" *ngIf="game.genre">
+      {{ game.genre }}
+    </div>
+  </div>
+
+  <mat-card-header [routerLink]="'/games/' + game._id" class="game-header-clickable">
+    <div class="header-content">
+      <mat-card-title class="game-title">{{ game.title }}</mat-card-title>
+      <mat-card-subtitle class="game-meta">
+        <span *ngIf="game.year" class="meta-item">
+          <mat-icon matPrefix class="meta-icon">event</mat-icon>
+          {{ game.year }}
+        </span>
+        <!-- <span *ngIf="game.rating" class="meta-item rating-meta">
+          <mat-icon matPrefix class="meta-icon">star</mat-icon>
+          {{ game.rating }}/100
+        </span> -->
+      </mat-card-subtitle>
+    </div>
+  </mat-card-header>
+
+  
+  <!-- <mat-card-content>
+    <p class="game-card-description" *ngIf="game.description; else noDesc">
+      {{ game.description }}
+    </p>
+    <ng-template #noDesc><em>No description</em></ng-template>
+  </mat-card-content> -->
+
+  
+  <div class="rate" [class.disabled]="sending" [attr.aria-busy]="sending">
+    <button
+      mat-icon-button
+      *ngFor="let s of [1,2,3,4,5]"
+      (click)="rate(s)"
+      [disabled]="sending"
+      [attr.aria-label]="'Rate ' + s"
+      [title]="'Rate ' + s"
+    >
+      <mat-icon>{{ s <= (currentRating || 0) ? 'star' : 'star_border' }}</mat-icon>
+    </button>
+  </div>
+  <div class="muted" *ngIf="sending">Saving…</div>
+  <div class="err" *ngIf="!sending && lastError">{{ lastError }}</div>
+
+  
+  <mat-card-actions>
+    <ng-container *ngIf="templateRef as tRef">
+      <ng-container
+        [ngTemplateOutlet]="tRef"
+        [ngTemplateOutletContext]="{ $implicit: game }">
+      </ng-container>
+    </ng-container>
+  </mat-card-actions>
+</mat-card>

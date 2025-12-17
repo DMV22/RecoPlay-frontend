@@ -1,0 +1,14 @@
+<form [formGroup]="searchForm" (input)="onInput()">
+    <div class="search-form">
+      <input 
+      matInput
+      type="text"
+      class="search-input"
+      [placeholder]="labelText"
+      formControlName="query"
+      (input)="onInput()"
+      aria-label="Search query"
+      autocomplete="off"
+    />
+    </div>
+</form>

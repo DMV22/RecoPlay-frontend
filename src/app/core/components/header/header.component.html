@@ -1,0 +1,83 @@
+<div class="header-wrapper" *ngIf="isDisplayed">
+  <mat-toolbar color="primary" class="main-header">
+    <div class="logo-section">
+      <div class="logo-wrapper">
+        <img 
+          src="assets/RecoPlay_lg.jpg" 
+          alt="RecoPlay Logo"
+          class="logo-image"
+        />
+      </div>
+    </div>
+    <!-- NAVIGATION LINKS -->
+    <nav class="links-wrapper">
+      <a 
+        mat-button 
+        routerLink="/games" 
+        routerLinkActive="active" 
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="nav-link"
+      >
+        <mat-icon matPrefix>videogame_asset</mat-icon>
+        <span class="nav-text">Games</span>
+      </a>
+
+      <a 
+        mat-button 
+        routerLink="/library" 
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="nav-link"
+      >
+        <mat-icon matPrefix>library_books</mat-icon>
+        <span class="nav-text">Library</span>
+      </a>
+
+      <a 
+        mat-button 
+        routerLink="/friends" 
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="nav-link"
+      >
+        <mat-icon matPrefix>people</mat-icon>
+        <span class="nav-text">Friends</span>
+      </a>
+
+      <a 
+        mat-button 
+        routerLink="/recs" 
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="nav-link"
+      >
+        <mat-icon matPrefix>recommend</mat-icon>
+        <span class="nav-text">Recommendations</span>
+      </a>
+    </nav>
+
+    <span class="spacer"></span>
+    <div class="header-actions">
+      <!-- THEME TOGGLE -->
+      <button 
+        mat-icon-button 
+        (click)="toggleTheme()"
+        class="theme-toggle"
+        [attr.aria-label]="'Switch to ' + currentTheme + ' mode'"
+        matTooltip="Toggle dark mode"
+      >
+        <mat-icon>{{ currentTheme === 'light' ? 'dark_mode' : 'light_mode' }}</mat-icon>
+      </button>
+      <app-user-button 
+        [isLoggedIn]="isUserLoggedIn" 
+        [userName]="$any(userName$ | async)" 
+        [requestsAmount]="$any(requestsAmount$ | async)"
+        (logout)="onLogout()"
+      ></app-user-button>
+    </div>
+  </mat-toolbar>
+  <app-loader 
+    [isLoading]="(loaderService.isLoading | async)!"
+    class="header-loader"
+  ></app-loader>
+</div>

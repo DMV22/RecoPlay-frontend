@@ -1,0 +1,79 @@
+
+.game-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+  background: #fff;
+}
+
+.game-image-wrapper {
+  margin-bottom: 1em;
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #4a4f66;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.game-image {
+  object-fit: cover;
+  max-width: 100%;
+  width: 100%;
+  height: auto;
+}
+
+.game-card-description {
+  display: -webkit-box;
+  -webkit-line-clamp: 10;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mat-card-header {
+  cursor: pointer;
+}
+
+
+.rate {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 4px 8px 0 8px;
+}
+.rate.disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+.rate .mat-icon {
+  font-size: 20px;
+  line-height: 20px;
+  transition: transform .08s ease;
+}
+.rate button:hover .mat-icon {
+  transform: scale(1.08);
+}
+
+
+.muted {
+  color: #757575;
+  font-size: 12px;
+  padding: 4px 8px 0 8px;
+}
+.err {
+  color: #c62828;
+  background: #ffecec;
+  border: 1px solid #ffcdd2;
+  font-size: 12px;
+  margin: 6px 8px 0 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+}
+
+
+mat-card-actions {
+  margin-top: auto;
+}
